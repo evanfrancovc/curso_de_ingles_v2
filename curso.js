@@ -62,7 +62,7 @@ const PASOS=[["Recordar",5],["Aprender",5],["Escuchar y leer",6],["Decir y escri
 
 function verHoy(){
  const n=siguiente(),g=pasoGuardado(),listas=hechasHoy(),enCurso=g&&g.n===n&&g.paso>0,toca=pendientes().length;
- const partes=[el("a",{href:"/",textContent:"← Todos los cursos"}),el("h1",{textContent:"Hoy"})];
+ const partes=[el("div",{className:"barra-curso"},el("a",{href:"/",textContent:"← Todos los cursos"}),el("a",{href:"manual.html",textContent:"📘 Manual"})),el("h1",{textContent:"Hoy"})];
  if(!n){
   partes.push(el("div",{className:"card bien"},p("🎉 Terminaste todas las lecciones que hay por ahora."),p("Sigue con tu repaso de cada día. Puedes repetir cualquier lección en Mi ruta.")));
   if(toca)partes.push(btn(`Repasar ${cuantas(toca,"palabra","palabras")}`,()=>repasar(()=>inicio()),"pri"));
